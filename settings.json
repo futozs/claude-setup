@@ -40,6 +40,9 @@
       "Bash(uv run *)",
       "Bash(pytest*)",
       "Bash(ruff *)",
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Write(~/.ssh/**)",
       "Bash(ls*)",
       "Bash(tree *)",
       "Bash(wc *)",
@@ -57,7 +60,7 @@
       "WebFetch(domain:developer.mozilla.org)"
     ],
     "deny": [
-      "Read(~/.ssh/**)",
+      "Read(~/.ssh/id_*)",
       "Read(~/.aws/**)",
       "Read(~/.gnupg/**)",
       "Read(~/.config/gh/hosts.yml)",
@@ -70,8 +73,31 @@
       "Bash(sudo *)"
     ]
   },
-  "model": "opus",
+  "model": "haiku",
   "enableAllProjectMcpServers": false,
+  "deniedMcpServers": [
+    {
+      "serverUrl": "https://mcp.vercel.com"
+    },
+    {
+      "serverUrl": "https://mcp.vercel.com/*"
+    },
+    {
+      "serverUrl": "https://bindings.mcp.cloudflare.com/*"
+    },
+    {
+      "serverUrl": "https://mcp-gateway-external-pilot.spotify.net/*"
+    },
+    {
+      "serverUrl": "https://example-server.modelcontextprotocol.io/*"
+    },
+    {
+      "serverUrl": "https://mcp.stripe.com"
+    },
+    {
+      "serverUrl": "https://mcp.stripe.com/*"
+    }
+  ],
   "hooks": {
     "PreToolUse": [
       {
@@ -228,28 +254,5 @@
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "switchModelsOnFlag": false,
-  "agentPushNotifEnabled": true,
-  "deniedMcpServers": [
-    {
-      "serverUrl": "https://mcp.vercel.com"
-    },
-    {
-      "serverUrl": "https://mcp.vercel.com/*"
-    },
-    {
-      "serverUrl": "https://bindings.mcp.cloudflare.com/*"
-    },
-    {
-      "serverUrl": "https://mcp-gateway-external-pilot.spotify.net/*"
-    },
-    {
-      "serverUrl": "https://example-server.modelcontextprotocol.io/*"
-    },
-    {
-      "serverUrl": "https://mcp.stripe.com"
-    },
-    {
-      "serverUrl": "https://mcp.stripe.com/*"
-    }
-  ]
+  "agentPushNotifEnabled": true
 }
